@@ -6,7 +6,7 @@ This is a standalone export of the OYO storefront, with five interactive sample 
 
 1. Open https://console.firebase.google.com/ and select your existing OYO project.
 2. Project settings (gear) → General → Your apps → select/register a Web app → SDK setup and configuration → Config.
-3. The Firebase web configuration for own-your-options has already been inserted in `firebase-config.js`. Verify it matches the console. It is normal for Firebase Web config to be public, but NEVER commit a service account JSON, private key, password or payment secret.
+3. The corrected Firebase web configuration for own-your-options has already been inserted in `firebase-config.js`. Verify it matches the console. It is normal for Firebase Web config to be public, but NEVER commit a service account JSON, private key, password or payment secret.
 4. Authentication → Sign-in method → Google → Enable, choose a support email and save.
 5. Firestore Database → create a database if one does not exist, in production mode. Choose a location appropriate for your customers.
 6. Firestore → Rules: publish the contents of `firestore.rules` if this is a dedicated OYO storefront project. If other apps share the project, carefully merge only the OYO-specific functions/match blocks into your existing rules, using a unique function name if necessary. Do not remove other apps' protections. Remove any overlapping broad allow-all rules; they defeat these restrictions.
@@ -24,7 +24,7 @@ Owner access is restricted in both the UI and database/storage rules to the veri
 
 ## 3. Your owner studio
 
-Open your actual site URL with `admin.html` appended, e.g. `https://YOUR-USERNAME.github.io/oyo-technologies/admin.html`. Sign in using Google with legacybuildersyyc@gmail.com. After successful sign-in, return to the main storefront; the gold **Admin Studio** link appears only in your authorized session. Bookmarked login page is publicly discoverable but no studio data is accessible without authorization.
+Open your actual site URL with `admin.html` appended, e.g. `https://YOUR-USERNAME.github.io/oyo-technologies/admin.html`. Sign in using Google with legacybuildersyyc@gmail.com. The storefront has an always-visible gold **Admin Login** button. After successful sign-in, it becomes **Admin Studio**. Visitors can see and open the login screen but cannot access studio data without authorization.
 
 - Requests: see inquiries and booking requests, mark status, and reply using your email app.
 - Product studio: enter listing details and CAD price, add a PayPal or Square checkout link, optional HTTPS demo/image/video links, and upload an optional private package. Save as Draft or Published. Publishing requires a checkout URL. The public catalog reads published listings on page load; refresh any already-open customer page to see changes.
